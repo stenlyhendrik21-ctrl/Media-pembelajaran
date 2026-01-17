@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyData: Portal Belajar Pengolahan Data</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #0d1117; color: #c9d1d9; line-height: 1.6; scroll-behavior: smooth; }
+
+        header { background: rgba(22, 27, 34, 0.95); padding: 1rem 5%; position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 2px solid #30363d; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #fff; text-decoration: none; }
+        .logo span { color: #58a6ff; }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: #c9d1d9; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        nav ul li a:hover { color: #58a6ff; }
+
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(rgba(13, 17, 23, 0.8), rgba(13, 17, 23, 0.8)), url('https://images.unsplash.com/photo-1551288049-bbbda536339a?auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center; padding: 0 20px; }
+        .hero-content h1 { font-size: 3.5rem; color: #58a6ff; margin-bottom: 1rem; }
+        .hero-content p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 2rem; }
+
+        .container { padding: 100px 10%; }
+        .bg-alt { background-color: #161b22; }
+        .section-title { text-align: center; margin-bottom: 50px; color: #58a6ff; font-size: 2.5rem; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: #21262d; padding: 25px; border-radius: 12px; border: 1px solid #30363d; transition: 0.3s; }
+        .card:hover { border-color: #58a6ff; transform: translateY(-5px); }
+        .card h3 { color: #58a6ff; margin-bottom: 15px; }
+
+        .slide-container { background: #21262d; border-radius: 20px; border: 2px solid #30363d; min-height: 450px; display: flex; flex-direction: column; }
+        .slide { display: none; padding: 40px; animation: fadeIn 0.5s; }
+        .slide.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .slide-nav { margin-top: auto; background: #161b22; padding: 20px; display: flex; justify-content: space-between; align-items: center; border-radius: 0 0 20px 20px; }
+
+        .btn { padding: 12px 25px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; text-decoration: none; display: inline-block; text-align: center; }
+        .btn-green { background: #238636; color: white; }
+        .btn-blue { background: #1f6feb; color: white; }
+        
+        #quiz-box { max-width: 800px; margin: 0 auto; background: #21262d; padding: 40px; border-radius: 15px; border: 2px solid #58a6ff; }
+        .quiz-option { display: block; width: 100%; padding: 15px; margin: 10px 0; background: #0d1117; color: #c9d1d9; border: 1px solid #30363d; border-radius: 8px; cursor: pointer; text-align: left; }
+        .correct { background: #238636 !important; }
+        .wrong { background: #da3633 !important; }
+
+        footer { padding: 40px; text-align: center; color: #8b949e; border-top: 1px solid #30363d; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">Easy<span>Data</span></a>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tujuan">Tujuan</a></li>
+                <li><a href="#materi">Materi</a></li>
+                <li><a href="#tugas">Tugas</a></li>
+                <li><a href="#quiz">Kuis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="beranda" class="hero">
+        <div class="hero-content">
+            <h1>Pengolahan Data Dasar<!/h1>
+            <p>Portal belajar interaktif untuk menguasai pengolahan data dengan cara yang menyenangkan.</p>
+            <a href="#tujuan" class="btn btn-blue">Mulai Belajar</a>
+        </div>
+    </section>
+
+    <section id="tujuan" class="container">
+        <h2 class="section-title">Tujuan Pembelajaran</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Otomasi Data</h3>
+                <p>Memahami bagaimana worksheet membantu menghitung ribuan data secara otomatis dan cepat.</p>
+            </div>
+            <div class="card">
+                <h3>Logika Rumus</h3>
+                <p>Belajar cara kerja referensi sel (Relatif & Absolut) agar rumus tidak berantakan saat dicopy.</p>
+            </div>
+            <div class="card">
+                <h3>Visualisasi</h3>
+                <p>Mengubah kumpulan angka menjadi grafik yang menarik dan mudah diceritakan ke orang lain.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="materi" class="container bg-alt">
+        <h2 class="section-title">Materi Belajar</h2>
+        <div class="slide-container">
+            <div class="slide active">
+                <h3>1. Mengenal Area Kerja</h3>
+                <p>Worksheet adalah peta koordinat. Ingat aturan mainnya:</p>
+                
+                <ul>
+                    <li><b>Kolom (A, B, C):</b> Barisan tegak dari atas ke bawah.</li>
+                    <li><b>Baris (1, 2, 3):</b> Barisan mendatar dari kiri ke kanan.</li>
+                    <li><b>Sel:</b> Kotak pertemuan (Contoh: B3 berarti kolom B baris 3).</li>
+                </ul>
+            </div>
+            <div class="slide">
+                <h3>2. Rahasia Simbol "$"</h3>
+                <p>Gunakan simbol dollar ($) untuk "Mengunci" sel agar tidak berubah.</p>
+                <ul>
+                    <li><b>A1:</b> Jika dicopy ke bawah jadi A2, A3 (Relatif).</li>
+                    <li><b>$A$1:</b> Tetap mengunci A1 ke mana pun rumus dipindah (Absolut).</li>
+                </ul>
+            </div>
+            <div class="slide">
+                <h3>3. Fungsi Statistik</h3>
+                <p>Olah data dengan kata kunci ajaib:</p>
+                <ul>
+                    <li><b>=AVERAGE:</b> Mencari rata-rata.</li>
+                    <li><b>=MAX / =MIN:</b> Mencari angka tertinggi dan terendah.</li>
+                </ul>
+            </div>
+            <div class="slide">
+                <h3>4. Grafik yang Tepat</h3>
+                <p>Jangan salah pilih grafik!</p>
+                
+                <ul>
+                    <li><b>Pie:</b> Untuk melihat porsi (seperti potongan kue).</li>
+                    <li><b>Line:</b> Untuk melihat tren (naik/turun).</li>
+                    <li><b>Bar:</b> Untuk membandingkan jumlah antar kategori.</li>
+                </ul>
+            </div>
+            <div class="slide">
+                <h3>5. Privasi Data</h3>
+                <p>Hormati privasi! Jangan publikasikan data seperti <b>Password, NIK,</b> atau <b>Alamat Rumah</b> di dokumen publik.</p>
+            </div>
+            <div class="slide-nav">
+                <button class="btn btn-blue" id="prevBtn" onclick="changeSlide(-1)" disabled>Kembali</button>
+                <span id="slideIndicator">Langkah 1 dari 5</span>
+                <button class="btn btn-blue" id="nextBtn" onclick="changeSlide(1)">Lanjut</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="tugas" class="container">
+        <h2 class="section-title">Tugas Praktik</h2>
+        <div class="grid">
+            <div class="card" style="border-top: 5px solid #1f6feb;">
+                <h3>👤 Tugas Individu</h3>
+                <p>Buatlah tabel belanjaanmu. Hitung total menggunakan SUM, cari harga rata-rata dengan AVERAGE, dan tampilkan dalam grafik batang.</p>
+            </div>
+            <div class="card" style="border-top: 5px solid #238636;">
+                <h3>👥 Tugas Kelompok</h3>
+                <p>Kumpulkan data tinggi badan teman sekelompok. Gunakan referensi absolut ($) untuk menghitung selisih tiap orang dengan rata-rata kelompok.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="container bg-alt">
+        <h2 class="section-title">Kuis 10 Soal</h2>
+        <div id="quiz-box">
+            <h3 id="quiz-question">Siap menguji ingatanmu?</h3>
+            <div id="quiz-options" style="margin-top: 20px;">
+                <button class="btn btn-green" onclick="startQuiz()">Mulai Kuis Sekarang</button>
+            </div>
+            <p id="quiz-progress" style="margin-top: 20px; text-align: center; color: #8b949e;"></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>EasyData Informatika &copy; 2026</p>
+    </footer>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        function changeSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide += n;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('slideIndicator').innerText = `Langkah ${currentSlide + 1} dari 5`;
+            document.getElementById('prevBtn').disabled = (currentSlide === 0);
+            document.getElementById('nextBtn').disabled = (currentSlide === slides.length - 1);
+        }
+
+        const quizData = [
+            { q: "Simbol 'gembok' sel adalah...", a: ["!", "#", "$", "&"], c: 2 },
+            { q: "Rumus rata-rata adalah...", a: ["SUM", "AVERAGE", "MIN", "MAX"], c: 1 },
+            { q: "Data privat contohnya...", a: ["Hobi", "Password", "Kota", "Film"], c: 1 },
+            { q: "Grafik porsi/potongan adalah...", a: ["Bar", "Line", "Pie", "Area"], c: 2 },
+            { q: "Pertemuan kolom C baris 4 adalah...", a: ["4C", "C-4", "C4", "$C4"], c: 2 },
+            { q: "Fungsi mencari nilai terkecil...", a: ["MAX", "MIN", "SUM", "MID"], c: 1 },
+            { q: "Tanda kali di spreadsheet...", a: ["x", ":", "*", "."], c: 2 },
+            { q: "Grafik untuk melihat tren naik-turun...", a: ["Pie", "Line", "Bar", "Donut"], c: 1 },
+            { q: "Sel yang berubah saat dicopy disebut...", a: ["Absolut", "Relatif", "Tetap", "Mati"], c: 1 },
+            { q: "Kolom ditandai dengan...", a: ["Angka", "Huruf", "Simbol", "Warna"], c: 1 }
+        ];
+
+        let qIdx = 0, score = 0;
+        function startQuiz() { qIdx = 0; score = 0; showQuestion(); }
+        function showQuestion() {
+            const current = quizData[qIdx];
+            document.getElementById('quiz-question').innerText = `${qIdx + 1}. ${current.q}`;
+            document.getElementById('quiz-progress').innerText = `Soal ${qIdx + 1} / 10 | Skor: ${score * 10}`;
+            const container = document.getElementById('quiz-options');
+            container.innerHTML = "";
+            current.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.className = "quiz-option";
+                btn.onclick = () => {
+                    if(i === current.c) { btn.classList.add('correct'); score++; }
+                    else { btn.classList.add('wrong'); }
+                    setTimeout(() => {
+                        qIdx++;
+                        if(qIdx < 10) showQuestion();
+                        else finishQuiz();
+                    }, 600);
+                };
+                container.appendChild(btn);
+            });
+        }
+        function finishQuiz() {
+            document.getElementById('quiz-box').innerHTML = `<div style='text-align:center'><h3>Selesai!</h3><h1 style='color:#58a6ff; font-size: 3rem;'>Skor: ${score * 10}</h1><button class='btn btn-blue' onclick='location.reload()'>Ulangi</button></div>`;
+        }
+    </script>
+</body>
+</html>
